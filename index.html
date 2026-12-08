@@ -6,7 +6,7 @@
 <title>THE WORLD IS ALIVE</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -14,29 +14,46 @@
 :root {
   --bg: #050711;
   --panel: #0b1020;
-  --panel2: #10172b;
-  --blue: #38bdf8;
-  --purple: #a78bfa;
-  --pink: #ec70ff;
-  --text: #edf2ff;
-  --muted: #8490ad;
-  --line: rgba(117,146,255,.2);
+  --panel2: #10182b;
+  --blue: #42d9ff;
+  --purple: #a879ff;
+  --pink: #ff5ebc;
+  --text: #edf5ff;
+  --muted: #8291aa;
+  --line: rgba(89, 157, 255, .19);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  margin: 0;
   background:
-    radial-gradient(ellipse at 15% 0%, rgba(72,54,160,.2), transparent 35%),
-    radial-gradient(ellipse at 90% 15%, rgba(0,160,255,.12), transparent 30%),
+    radial-gradient(circle at 75% 0%, rgba(70, 65, 180, .18), transparent 35%),
+    radial-gradient(circle at 5% 30%, rgba(0, 170, 255, .08), transparent 30%),
     var(--bg);
   color: var(--text);
-  font-family: 'Space Mono', monospace;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(70,130,255,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70,130,255,.12) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 header {
-  padding: 30px 6vw 22px;
+  padding: 25px 6%;
   border-bottom: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
@@ -45,312 +62,459 @@ header {
 }
 
 .logo {
-  font-family: Orbitron, sans-serif;
-  color: var(--blue);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
   letter-spacing: 3px;
-  font-size: 12px;
+  color: var(--blue);
 }
 
-.status {
-  color: #65f7c2;
+.header-right {
+  color: var(--muted);
   font-size: 10px;
   letter-spacing: 2px;
 }
 
 .hero {
-  padding: 62px 6vw 42px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero:after {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  right: 10%;
-  top: 5px;
-  border: 1px solid rgba(56,189,248,.2);
-  border-radius: 50%;
-  box-shadow:
-    0 0 50px rgba(56,189,248,.08),
-    inset 0 0 50px rgba(167,139,250,.08);
-  pointer-events: none;
+  padding: 65px 6% 35px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 35px;
+  align-items: center;
 }
 
 .eyebrow {
-  color: var(--purple);
+  color: var(--blue);
+  font-family: 'Orbitron', sans-serif;
   font-size: 10px;
   letter-spacing: 4px;
   margin-bottom: 20px;
 }
 
 h1 {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(36px, 7vw, 76px);
-  line-height: 1.08;
-  letter-spacing: -2px;
-  max-width: 850px;
-  margin: 0;
-  position: relative;
-  z-index: 1;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(34px, 6vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  max-width: 750px;
 }
 
 h1 span {
-  color: var(--blue);
-  text-shadow: 0 0 25px rgba(56,189,248,.35);
+  color: transparent;
+  background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
-.hero p {
-  color: var(--muted);
-  max-width: 620px;
-  line-height: 1.8;
-  font-size: 12px;
+.hero-description {
+  color: #aab8ce;
+  font-size: 14px;
+  line-height: 1.9;
   margin-top: 22px;
+  max-width: 580px;
 }
 
-main { padding: 0 6vw 70px; }
+.globe-visual {
+  width: min(290px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(83, 210, 255, .3), transparent 35%),
+    radial-gradient(circle at 60% 60%, rgba(125, 75, 255, .22), transparent 55%),
+    #0a1022;
+  border: 1px solid rgba(66,217,255,.5);
+  box-shadow:
+    0 0 35px rgba(66,217,255,.15),
+    inset 0 0 45px rgba(66,217,255,.1);
+}
+
+.globe-visual::before,
+.globe-visual::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(66,217,255,.35);
+  border-radius: 50%;
+  inset: 12%;
+  transform: rotateX(65deg);
+}
+
+.globe-visual::after {
+  inset: -8%;
+  transform: rotateY(65deg);
+  border-color: rgba(168,121,255,.55);
+}
+
+.globe-core {
+  font-size: 85px;
+  filter: drop-shadow(0 0 20px rgba(66,217,255,.6));
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #49f7b0;
+  box-shadow: 0 0 12px #49f7b0;
+}
+
+main {
+  padding: 15px 6% 70px;
+}
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  margin: 8px 0 28px;
+  margin: 15px 0 40px;
 }
 
-.stat {
-  background: linear-gradient(145deg, rgba(18,27,51,.95), rgba(8,12,25,.95));
+.stat-card, .panel {
+  background: linear-gradient(145deg, rgba(17,27,49,.92), rgba(8,13,27,.95));
   border: 1px solid var(--line);
-  padding: 20px;
-  min-height: 105px;
+  border-radius: 13px;
+}
+
+.stat-card {
+  padding: 22px;
 }
 
 .stat-label {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
 .stat-number {
-  font-family: Orbitron, sans-serif;
-  color: var(--blue);
+  font-family: 'Orbitron', sans-serif;
   font-size: 30px;
+  color: var(--blue);
   margin-top: 12px;
 }
 
 .section-heading {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
-  margin: 36px 0 15px;
+  margin: 35px 0 17px;
 }
 
 .section-heading h2 {
-  font-family: Orbitron, sans-serif;
+  font-family: 'Orbitron', sans-serif;
   font-size: 15px;
   letter-spacing: 2px;
-  margin: 0;
 }
 
-.section-heading small {
+.section-heading p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
-.toolbar {
+.controls {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
-select, button {
-  background: #0d1427;
-  border: 1px solid var(--line);
+input, select {
+  background: #0b1427;
   color: var(--text);
-  padding: 11px 14px;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  border: 1px solid var(--line);
+  padding: 13px 15px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+input {
+  flex: 1;
+  min-width: 180px;
+}
+
+input:focus, select:focus {
+  border-color: var(--blue);
 }
 
 button {
   cursor: pointer;
+  border: 1px solid rgba(66,217,255,.4);
+  background: rgba(66,217,255,.1);
   color: var(--blue);
-  transition: .2s;
+  padding: 12px 17px;
+  border-radius: 7px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
 }
 
 button:hover {
-  border-color: var(--blue);
-  box-shadow: 0 0 15px rgba(56,189,248,.15);
+  background: rgba(66,217,255,.2);
 }
 
 #map {
-  height: 470px;
   width: 100%;
-  border: 1px solid rgba(56,189,248,.35);
-  background: #090d1a;
+  height: 470px;
+  border-radius: 12px;
+  border: 1px solid rgba(66,217,255,.3);
+  overflow: hidden;
+  background: #0b1020;
 }
 
 .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(.72) contrast(1.12) saturate(.65);
+  filter: invert(1) hue-rotate(180deg) brightness(.78) contrast(1.12) saturate(.65);
 }
 
 .leaflet-container {
-  background: #080c19;
-  font-family: 'Space Mono', monospace;
+  background: #0b1020;
+  font-family: 'Inter', sans-serif;
 }
 
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  background: #10172b;
-  color: white;
-  border: 1px solid var(--line);
+.leaflet-control-attribution {
+  background: rgba(5,7,17,.8) !important;
+  color: #aab8ce !important;
 }
 
-.leaflet-popup-content {
-  font-size: 11px;
-  line-height: 1.6;
+.leaflet-control-attribution a {
+  color: var(--blue) !important;
 }
 
-.map-note {
-  color: var(--muted);
-  font-size: 9px;
-  margin-top: 9px;
+.custom-marker {
+  width: 13px;
+  height: 13px;
+  background: var(--blue);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--blue);
 }
 
-.content-grid {
+.dashboard-grid {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 18px;
-  margin-top: 24px;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .panel {
-  background: linear-gradient(145deg, rgba(15,22,42,.96), rgba(8,12,25,.96));
-  border: 1px solid var(--line);
   padding: 22px;
   min-width: 0;
 }
 
-.panel h3 {
-  font-family: Orbitron, sans-serif;
+.panel-title {
+  font-family: 'Orbitron', sans-serif;
   font-size: 12px;
-  letter-spacing: 1.5px;
-  margin: 0 0 20px;
-}
-
-.chart-row {
-  display: grid;
-  grid-template-columns: 115px 1fr 32px;
-  gap: 10px;
-  align-items: center;
-  margin: 13px 0;
-  font-size: 9px;
-  color: var(--muted);
-}
-
-.bar-track {
-  height: 7px;
-  background: #1a2340;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--purple), var(--blue));
-  box-shadow: 0 0 12px rgba(56,189,248,.4);
-  transition: width .5s;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
 }
 
 .event-list {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .event-card {
+  padding: 17px;
+  background: rgba(14,24,44,.8);
   border: 1px solid var(--line);
-  background: rgba(15,23,43,.65);
-  padding: 15px;
-  cursor: pointer;
+  border-radius: 9px;
   transition: .2s;
 }
 
 .event-card:hover {
-  border-color: var(--blue);
+  border-color: rgba(66,217,255,.6);
   transform: translateY(-2px);
 }
 
 .event-category {
   color: var(--purple);
   font-size: 9px;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.event-title {
+.event-card h3 {
+  font-size: 14px;
+  margin: 9px 0;
+  line-height: 1.5;
+}
+
+.event-meta {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.details-button {
+  margin-top: 13px;
+}
+
+.chart-row {
+  margin: 15px 0;
+}
+
+.chart-info {
+  display: flex;
+  justify-content: space-between;
+  color: #b7c4d9;
   font-size: 11px;
-  line-height: 1.6;
-  margin: 8px 0;
-  color: var(--text);
+  margin-bottom: 7px;
 }
 
-.event-date {
+.bar-track {
+  height: 6px;
+  background: #1a2740;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border-radius: 10px;
+  transition: width .5s;
+}
+
+.empty, .loading, .error {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
+  line-height: 1.8;
+  padding: 22px 5px;
 }
 
-.detail {
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
+.error {
+  color: #ff8caa;
 }
 
-.detail h4 {
-  font-family: Orbitron, sans-serif;
-  font-size: 13px;
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  padding: 12px 15px;
+  border: 1px solid var(--blue);
   color: var(--blue);
-  line-height: 1.6;
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  transition: .25s;
 }
 
-.detail p {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-.detail a {
-  color: var(--purple);
-  font-size: 10px;
-}
-
-.empty {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
+.source-link:hover {
+  color: white;
+  background: rgba(66,217,255,.15);
+  box-shadow: 0 0 18px rgba(66,217,255,.2);
 }
 
 footer {
   border-top: 1px solid var(--line);
-  padding: 25px 6vw;
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   color: var(--muted);
-  font-size: 9px;
-  line-height: 1.8;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-footer a { color: var(--blue); }
+#modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(8px);
+}
+
+#modal.show {
+  display: flex;
+}
+
+.modal-content {
+  width: min(550px, 100%);
+  max-height: 85vh;
+  overflow: auto;
+  background: #0b1427;
+  border: 1px solid rgba(66,217,255,.4);
+  border-radius: 13px;
+  padding: 25px;
+  box-shadow: 0 0 45px rgba(66,217,255,.13);
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: start;
+}
+
+.modal-content h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+
+.close {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: white;
+  font-size: 17px;
+  padding: 5px 10px;
+}
+
+#modalDescription {
+  color: #aab8ce;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 15px;
+  white-space: pre-wrap;
+}
+
+.modal-meta {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+  margin-top: 15px;
+}
 
 @media (max-width: 760px) {
-  header { padding: 22px 5vw; }
-  .hero { padding: 48px 5vw 30px; }
-  main { padding: 0 5vw 50px; }
-  .hero:after { width: 180px; height: 180px; right: -45px; }
-  .stats { grid-template-columns: 1fr; gap: 9px; }
-  .stat { min-height: 80px; }
-  .stat-number { font-size: 24px; }
-  .content-grid { grid-template-columns: 1fr; }
+  header { padding: 20px 5%; }
+  .hero { grid-template-columns: 1fr; padding: 45px 5% 25px; }
+  .globe-visual { width: 190px; }
+  .globe-core { font-size: 60px; }
+  main { padding: 10px 5% 50px; }
+  .stats { gap: 8px; }
+  .stat-card { padding: 14px 10px; }
+  .stat-number { font-size: 22px; }
+  .stat-label { font-size: 8px; letter-spacing: 1px; }
+  .dashboard-grid { grid-template-columns: 1fr; }
   #map { height: 390px; }
-  .section-heading { align-items: flex-start; flex-direction: column; }
+  .header-right { display: none; }
 }
 </style>
 </head>
@@ -358,242 +522,180 @@ footer a { color: var(--blue); }
 <body>
 
 <header>
-  <div class="logo">EARTH / DATA / SYSTEM</div>
-  <div class="status">● LIVE DATA CONNECTION</div>
+  <div class="logo">THE WORLD IS ALIVE</div>
+  <div class="header-right">EARTH MONITORING SYSTEM / 01</div>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">NASA EARTH OBSERVATION PROJECT / 001</div>
-  <h1>THE WORLD<br>IS <span>ALIVE.</span></h1>
-  <p>
-    A digital exploration of our planet in motion.
-    Discover natural events happening across Earth through
-    real-world data collected by NASA's Earth Observatory
-    Natural Event Tracker.
-  </p>
+  <div>
+    <div class="eyebrow">PLANET EARTH / LIVE DATA</div>
+    <h1>THE WORLD<br>IS <span>ALIVE.</span></h1>
+    <p class="hero-description">
+      Explore the changing planet through real-world environmental events.
+      From wildfires to volcanic activity, discover what is happening across Earth.
+    </p>
+    <div class="status-line">
+      <span class="live-dot"></span>
+      NASA EONET DATA CONNECTION
+    </div>
+  </div>
+
+  <div class="globe-visual">
+    <div class="globe-core">🌎</div>
+  </div>
 </section>
 
 <main>
 
-  <section class="stats">
-    <div class="stat">
-      <div class="stat-label">ACTIVE EVENTS</div>
-      <div class="stat-number" id="totalEvents">---</div>
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">TOTAL EVENTS SHOWN</div>
+      <div class="stat-number" id="totalEvents">--</div>
     </div>
-    <div class="stat">
+    <div class="stat-card">
       <div class="stat-label">EVENT CATEGORIES</div>
-      <div class="stat-number" id="totalCategories">---</div>
+      <div class="stat-number" id="totalCategories">--</div>
     </div>
-    <div class="stat">
+    <div class="stat-card">
       <div class="stat-label">DATA SOURCE</div>
-      <div class="stat-number" style="font-size:20px">NASA EONET</div>
+      <div class="stat-number" style="font-size:21px">NASA</div>
     </div>
-  </section>
-
-  <div class="section-heading">
-    <h2>01 / GLOBAL EVENT MAP</h2>
-    <small>EXPLORE NATURAL EVENTS AROUND THE PLANET</small>
   </div>
 
-  <div class="toolbar">
-    <select id="categoryFilter">
-      <option value="all">ALL EVENT TYPES</option>
-      <option value="wildfires">WILDFIRES</option>
-      <option value="severeStorms">SEVERE STORMS</option>
-      <option value="volcanoes">VOLCANOES</option>
-      <option value="floods">FLOODS</option>
-      <option value="earthquakes">EARTHQUAKES</option>
-      <option value="landslides">LANDSLIDES</option>
-      <option value="drought">DROUGHT</option>
-      <option value="dustHaze">DUST & HAZE</option>
-      <option value="seaLakeIce">SEA & LAKE ICE</option>
-      <option value="snow">SNOW</option>
-      <option value="tempExtremes">TEMPERATURE EXTREMES</option>
-      <option value="waterColor">WATER COLOR</option>
-      <option value="manmade">HUMAN-RELATED</option>
-    </select>
+  <div class="section-heading">
+    <div>
+      <h2>GLOBAL EVENT MAP</h2>
+      <p>Explore environmental events across the planet</p>
+    </div>
+  </div>
 
-    <button id="refreshButton">↻ REFRESH DATA</button>
+  <div class="controls">
+    <input id="searchInput" type="search" placeholder="Search events...">
+    <select id="categoryFilter">
+      <option value="all">ALL CATEGORIES</option>
+    </select>
+    <button id="resetButton">RESET</button>
   </div>
 
   <div id="map"></div>
-  <div class="map-note">
-    MAP DATA: OPENSTREETMAP · EVENT DATA: NASA EONET
-  </div>
 
-  <div class="content-grid">
-
+  <div class="dashboard-grid">
     <section class="panel">
-      <h3>02 / EVENT DISTRIBUTION</h3>
-      <div id="chart">
-        <p class="empty">Loading event statistics...</p>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h3>03 / RECENT EVENTS</h3>
+      <div class="panel-title">RECENT GLOBAL EVENTS</div>
       <div id="eventList" class="event-list">
-        <p class="empty">Connecting to NASA data...</p>
+        <div class="loading">Connecting to NASA EONET...</div>
       </div>
     </section>
 
+    <section class="panel">
+      <div class="panel-title">EVENT DISTRIBUTION</div>
+      <div id="chart">
+        <div class="loading">Loading event statistics...</div>
+      </div>
+      <p style="color:var(--muted);font-size:10px;line-height:1.8;margin-top:22px">
+        Distribution of the events currently displayed, grouped by NASA EONET category.
+      </p>
+    </section>
   </div>
-
-  <section class="panel" style="margin-top:18px">
-    <h3>04 / EVENT INTELLIGENCE</h3>
-    <div id="eventDetail" class="detail">
-      <p class="empty">Select an event on the map or in the event list to explore its details.</p>
-    </div>
-  </section>
 
 </main>
 
 <footer>
-  THE WORLD IS ALIVE — AN INTERACTIVE EARTH DATA EXPERIENCE.<br>
-  DATA PROVIDED BY
-  <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EARTH OBSERVATORY NATURAL EVENT TRACKER</a>.
-  MAP © OPENSTREETMAP CONTRIBUTORS.
+  <span>THE WORLD IS ALIVE — INTERACTIVE EARTH DATA</span>
+  <span>DATA: NASA EONET / MAP: OPENSTREETMAP</span>
 </footer>
+
+<div id="modal">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="event-category" id="modalCategory">EVENT DETAILS</div>
+        <h2 id="modalTitle">Event title</h2>
+      </div>
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+    </div>
+    <div class="modal-meta" id="modalMeta"></div>
+    <p id="modalDescription"></p>
+    <a id="modalSource" class="source-link" href="#" target="_blank" rel="noopener noreferrer">
+      ↗ VIEW NASA EVENT DATA
+    </a>
+  </div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-const API =
+const API_URL =
   "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=200&days=90";
 
-const categoryNames = {
-  wildfires: "Wildfires",
-  severeStorms: "Severe Storms",
-  volcanoes: "Volcanoes",
-  floods: "Floods",
-  earthquakes: "Earthquakes",
-  landslides: "Landslides",
-  drought: "Drought",
-  dustHaze: "Dust & Haze",
-  seaLakeIce: "Sea & Lake Ice",
-  snow: "Snow",
-  tempExtremes: "Temperature Extremes",
-  waterColor: "Water Color",
-  manmade: "Human-Related"
-};
-
-const categoryColors = {
-  wildfires: "#ff784f",
-  severeStorms: "#a78bfa",
-  volcanoes: "#ff4f9a",
-  floods: "#38bdf8",
-  earthquakes: "#fbbf24",
-  landslides: "#c084fc",
-  drought: "#f97316",
-  dustHaze: "#d4a574",
-  seaLakeIce: "#67e8f9",
-  snow: "#c4b5fd",
-  tempExtremes: "#fb7185",
-  waterColor: "#2dd4bf",
-  manmade: "#94a3b8"
-};
-
 let allEvents = [];
+let visibleEvents = [];
 let markers = [];
-let map;
 
-const mapLayer = L.layerGroup();
+const map = L.map("map", {
+  scrollWheelZoom: true
+}).setView([20, 0], 2);
 
-function setupMap() {
-  map = L.map("map", {
-    zoomControl: true,
-    scrollWheelZoom: true
-  }).setView([20, 0], 2);
-
-  L.tileLayer(
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }
-  ).addTo(map);
-
-  mapLayer.addTo(map);
-}
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }
+).addTo(map);
 
 function getCategory(event) {
-  return event.categories?.[0]?.id || "other";
+  return event.categories?.[0]?.title || "Other";
 }
 
-function getCategoryName(event) {
-  return event.categories?.[0]?.title ||
-    categoryNames[getCategory(event)] ||
-    "Other";
+function getEventDate(event) {
+  const geometry = event.geometry || [];
+  if (!geometry.length) return "Date unavailable";
+  const latest = geometry[geometry.length - 1];
+  if (!latest.date) return "Date unavailable";
+  return new Date(latest.date).toLocaleDateString(
+    "en-US",
+    { year: "numeric", month: "short", day: "numeric" }
+  );
 }
 
-function getLatestGeometry(event) {
-  const geometries = event.geometry || [];
-  return geometries.length
-    ? geometries[geometries.length - 1]
-    : null;
-}
+function getCoordinates(event) {
+  const geometry = event.geometry || [];
+  if (!geometry.length) return null;
 
-// EONET geometry may be a Point or a Polygon.
-// Return an approximate map center for either type.
-function getCoordinates(geometry) {
-  if (!geometry || !geometry.coordinates) return null;
+  const latest = geometry[geometry.length - 1];
+  const coordinates = latest.coordinates;
 
-  const coords = geometry.coordinates;
+  if (!coordinates || !latest.type) return null;
 
-  if (geometry.type === "Point") {
-    return [coords[1], coords[0]];
+  if (latest.type === "Point") {
+    return [coordinates[1], coordinates[0]];
   }
 
-  if (geometry.type === "Polygon") {
-    const ring = coords[0] || [];
-    if (!ring.length) return null;
+  if (latest.type === "Polygon") {
+    const ring = coordinates[0];
+    if (!ring || !ring.length) return null;
 
-    let lon = 0;
     let lat = 0;
+    let lng = 0;
 
     ring.forEach(point => {
-      lon += point[0];
+      lng += point[0];
       lat += point[1];
     });
 
-    return [lat / ring.length, lon / ring.length];
+    return [lat / ring.length, lng / ring.length];
   }
 
-  if (geometry.type === "MultiPolygon") {
-    const ring = coords[0]?.[0] || [];
-    if (!ring.length) return null;
-
-    let lon = 0;
-    let lat = 0;
-
-    ring.forEach(point => {
-      lon += point[0];
-      lat += point[1];
-    });
-
-    return [lat / ring.length, lon / ring.length];
+  if (latest.type === "MultiPoint") {
+    const point = coordinates[0];
+    if (point) return [point[1], point[0]];
   }
 
   return null;
 }
 
-function formatDate(value) {
-  if (!value) return "DATE NOT AVAILABLE";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "DATE NOT AVAILABLE";
-  }
-
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  });
-}
-
-function escapeHTML(value) {
+function safeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -603,209 +705,242 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function showDetail(event) {
-  const geometry = getLatestGeometry(event);
-  const date = geometry?.date || "Not available";
-  const category = getCategoryName(event);
+function makeMarker() {
+  return L.divIcon({
+    className: "",
+    html: '<div class="custom-marker"></div>',
+    iconSize: [15, 15],
+    iconAnchor: [7, 7]
+  });
+}
 
-  const sources = (event.sources || []).map(source => {
-    const url = source.url || source.source;
-    if (!url) return "";
-
-    return `<p>
-      <a href="${escapeHTML(url)}" target="_blank" rel="noopener">
-        ↗ ${escapeHTML(source.title || "Event source")}
-      </a>
-    </p>`;
-  }).join("");
-
-  document.getElementById("eventDetail").innerHTML = `
-    <div class="event-category">${escapeHTML(category)}</div>
-    <h4>${escapeHTML(event.title)}</h4>
-    <p><strong>EVENT ID:</strong> ${escapeHTML(event.id)}</p>
-    <p><strong>OBSERVATION DATE:</strong> ${escapeHTML(formatDate(date))}</p>
-    <p><strong>STATUS:</strong> ${event.closed ? "CLOSED" : "ACTIVE"}</p>
-    <p>${escapeHTML(event.description || "No additional description is available for this event.")}</p>
-    <p><strong>DATA SOURCES</strong></p>
-    ${sources || '<p>No external source link provided.</p>'}
-    <p><a href="${escapeHTML(event.link || "https://eonet.gsfc.nasa.gov/")}" target="_blank" rel="noopener">
-      ↗ VIEW NASA EVENT RECORD
-    </a></p>
-  `;
+function clearMarkers() {
+  markers.forEach(marker => map.removeLayer(marker));
+  markers = [];
 }
 
 function drawMarkers(events) {
-  mapLayer.clearLayers();
-  markers = [];
+  clearMarkers();
 
   events.forEach(event => {
-    const geometry = getLatestGeometry(event);
-    const position = getCoordinates(geometry);
+    const coords = getCoordinates(event);
+    if (!coords) return;
 
-    if (!position) return;
+    const marker = L.marker(coords, {
+      icon: makeMarker()
+    }).addTo(map);
 
-    const category = getCategory(event);
-    const color = categoryColors[category] || "#38bdf8";
+    marker.bindPopup(
+      `<strong>${safeText(event.title)}</strong><br>
+       ${safeText(getCategory(event))}<br>
+       <button onclick="openEvent('${safeText(event.id)}')">VIEW DETAILS</button>`
+    );
 
-    const marker = L.circleMarker(position, {
-      radius: 7,
-      color: color,
-      weight: 2,
-      fillColor: color,
-      fillOpacity: 0.65
+    marker.on("click", () => {
+      // The popup button also opens the detail panel.
     });
 
-    marker.bindPopup(`
-      <strong>${escapeHTML(event.title)}</strong><br>
-      ${escapeHTML(getCategoryName(event))}<br>
-      ${escapeHTML(formatDate(geometry?.date))}
-    `);
-
-    marker.on("click", () => showDetail(event));
-
-    marker.addTo(mapLayer);
     markers.push(marker);
   });
 }
 
-function drawChart(events) {
-  const counts = {};
+function populateCategories(events) {
+  const select = document.getElementById("categoryFilter");
+  const categories = [...new Set(events.map(getCategory))].sort();
 
-  events.forEach(event => {
-    const name = getCategoryName(event);
-    counts[name] = (counts[name] || 0) + 1;
+  select.innerHTML = '<option value="all">ALL CATEGORIES</option>';
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category.toUpperCase();
+    select.appendChild(option);
   });
 
-  const sorted = Object.entries(counts)
-    .sort((a, b) => b[1] - a[1]);
-
-  const max = Math.max(...sorted.map(item => item[1]), 1);
-
-  document.getElementById("chart").innerHTML =
-    sorted.length
-      ? sorted.map(([name, count]) => `
-        <div class="chart-row">
-          <span>${escapeHTML(name)}</span>
-          <div class="bar-track">
-            <div class="bar-fill"
-              style="width:${(count / max) * 100}%"></div>
-          </div>
-          <span>${count}</span>
-        </div>
-      `).join("")
-      : '<p class="empty">No events in this selection.</p>';
+  document.getElementById("totalCategories").textContent =
+    categories.length;
 }
 
-function drawEventList(events) {
-  const list = document.getElementById("eventList");
+function renderEvents(events) {
+  const container = document.getElementById("eventList");
 
   if (!events.length) {
-    list.innerHTML = '<p class="empty">No events found for this category.</p>';
+    container.innerHTML =
+      '<div class="empty">No matching events found. Try another search or category.</div>';
     return;
   }
 
-  list.innerHTML = events.slice(0, 12).map(event => {
-    const geometry = getLatestGeometry(event);
+  container.innerHTML = events.slice(0, 30).map(event => `
+    <article class="event-card">
+      <div class="event-category">${safeText(getCategory(event))}</div>
+      <h3>${safeText(event.title)}</h3>
+      <div class="event-meta">
+        DATE: ${safeText(getEventDate(event))}<br>
+        EVENT ID: ${safeText(event.id)}
+      </div>
+      <button class="details-button" onclick="openEvent('${safeText(event.id)}')">
+        EXPLORE EVENT ↗
+      </button>
+    </article>
+  `).join("");
+}
 
-    return `
-      <article class="event-card" data-id="${escapeHTML(event.id)}">
-        <div class="event-category">${escapeHTML(getCategoryName(event))}</div>
-        <div class="event-title">${escapeHTML(event.title)}</div>
-        <div class="event-date">${escapeHTML(formatDate(geometry?.date))}</div>
-      </article>
-    `;
-  }).join("");
+function renderChart(events) {
+  const container = document.getElementById("chart");
+  const counts = {};
 
-  list.querySelectorAll(".event-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const event = events.find(item => item.id === card.dataset.id);
-      if (!event) return;
-
-      showDetail(event);
-
-      const position = getCoordinates(getLatestGeometry(event));
-      if (position) {
-        map.flyTo(position, 5, { duration: 1.2 });
-      }
-    });
+  events.forEach(event => {
+    const category = getCategory(event);
+    counts[category] = (counts[category] || 0) + 1;
   });
+
+  const entries = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1]);
+
+  if (!entries.length) {
+    container.innerHTML = '<div class="empty">No data to display.</div>';
+    return;
+  }
+
+  const max = Math.max(...entries.map(item => item[1]));
+
+  container.innerHTML = entries.map(([category, count]) => `
+    <div class="chart-row">
+      <div class="chart-info">
+        <span>${safeText(category)}</span>
+        <span>${count}</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${count / max * 100}%"></div>
+      </div>
+    </div>
+  `).join("");
 }
 
-function updateStats(events) {
-  const categories = new Set(
-    events.map(event => getCategory(event))
-  );
+function updateDashboard(events) {
+  visibleEvents = events;
 
-  document.getElementById("totalEvents").textContent =
-    events.length;
+  document.getElementById("totalEvents").textContent = events.length;
 
-  document.getElementById("totalCategories").textContent =
-    categories.size;
+  renderEvents(events);
+  renderChart(events);
+  drawMarkers(events);
 }
 
-function render() {
-  const selected = document.getElementById("categoryFilter").value;
+function filterEvents() {
+  const query = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
 
-  const filtered = selected === "all"
-    ? allEvents
-    : allEvents.filter(event => getCategory(event) === selected);
+  const category = document.getElementById("categoryFilter").value;
 
-  drawMarkers(filtered);
-  drawChart(filtered);
-  drawEventList(filtered);
-  updateStats(filtered);
+  const filtered = allEvents.filter(event => {
+    const matchesSearch =
+      event.title.toLowerCase().includes(query) ||
+      getCategory(event).toLowerCase().includes(query);
+
+    const matchesCategory =
+      category === "all" || getCategory(event) === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  updateDashboard(filtered);
+}
+
+function openEvent(id) {
+  const event = allEvents.find(item => String(item.id) === String(id));
+  if (!event) return;
+
+  const category = getCategory(event);
+  const sourceURL =
+    "https://eonet.gsfc.nasa.gov/api/v3/events/" +
+    encodeURIComponent(event.id);
+
+  document.getElementById("modalCategory").textContent =
+    category.toUpperCase();
+
+  document.getElementById("modalTitle").textContent = event.title;
+
+  document.getElementById("modalMeta").textContent =
+    "DATE: " + getEventDate(event) +
+    "  |  EVENT ID: " + event.id;
+
+  document.getElementById("modalDescription").textContent =
+    event.description ||
+    "NASA EONET provides event information and related source data for this environmental event.";
+
+  const source = document.getElementById("modalSource");
+  source.href = sourceURL;
+
+  document.getElementById("modal").classList.add("show");
 }
 
 async function loadEvents() {
-  const refreshButton = document.getElementById("refreshButton");
-
-  refreshButton.textContent = "LOADING...";
-  refreshButton.disabled = true;
-
-  document.getElementById("eventList").innerHTML =
-    '<p class="empty">Retrieving NASA event data...</p>';
+  const container = document.getElementById("eventList");
 
   try {
-    const response = await fetch(API);
+    const response = await fetch(API_URL);
 
     if (!response.ok) {
-      throw new Error("NASA API request failed.");
+      throw new Error("NASA API returned " + response.status);
     }
 
     const data = await response.json();
 
     allEvents = data.events || [];
 
-    render();
+    if (!allEvents.length) {
+      container.innerHTML =
+        '<div class="empty">No open events were returned by NASA EONET at this time.</div>';
+      updateDashboard([]);
+      return;
+    }
 
-    document.getElementById("eventDetail").innerHTML = `
-      <p class="empty">
-        Data loaded successfully. Select an event on the map
-        or in the event list to explore its details.
-      </p>
-    `;
+    populateCategories(allEvents);
+    updateDashboard(allEvents);
+
   } catch (error) {
     console.error(error);
 
-    document.getElementById("eventList").innerHTML = `
-      <p class="empty">
-        Unable to load NASA data right now.
-        Please check your internet connection and try again.
-      </p>
+    container.innerHTML = `
+      <div class="error">
+        Unable to load NASA data right now.<br>
+        Please check your internet connection or try again later.
+      </div>
     `;
-  } finally {
-    refreshButton.textContent = "↻ REFRESH DATA";
-    refreshButton.disabled = false;
+
+    document.getElementById("totalEvents").textContent = "--";
+    document.getElementById("totalCategories").textContent = "--";
+    document.getElementById("chart").innerHTML =
+      '<div class="empty">Statistics unavailable.</div>';
   }
 }
 
+document.getElementById("searchInput")
+  .addEventListener("input", filterEvents);
+
 document.getElementById("categoryFilter")
-  .addEventListener("change", render);
+  .addEventListener("change", filterEvents);
 
-document.getElementById("refreshButton")
-  .addEventListener("click", loadEvents);
+document.getElementById("resetButton")
+  .addEventListener("click", () => {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("categoryFilter").value = "all";
+    updateDashboard(allEvents);
+  });
 
-setupMap();
+document.getElementById("closeModal")
+  .addEventListener("click", () => {
+    document.getElementById("modal").classList.remove("show");
+  });
+
+document.getElementById("modal")
+  .addEventListener("click", event => {
+    if (event.target.id === "modal") {
+      document.getElementById("modal").classList.remove("show");
+    }
+  });
+
 loadEvents();
 </script>
 
