@@ -3,1059 +3,883 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE WORLD IS ALIVE — Xintong Lin</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>THE WORLD IS ALIVE</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
-  --bg: #090a08;
-  --panel: #11130f;
-  --line: #292d24;
-  --green: #c8ff43;
-  --orange: #ff653d;
-  --white: #f2f2e9;
-  --muted: #858a7d;
+  --bg: #10151b;
+  --panel: #171f27;
+  --text: #f1f0e9;
+  --muted: #9aa6ad;
+  --lime: #d6ff3f;
+  --orange: #ff704d;
+  --line: rgba(255,255,255,.13);
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--white);
-  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  font-family: Arial, sans-serif;
 }
 
-button { font: inherit; }
+.topline {
+  height: 7px;
+  background: linear-gradient(
+    90deg,
+    var(--lime) 28%,
+    var(--orange) 51%,
+    #8c7cff 76%,
+    var(--lime)
+  );
+}
 
-.topbar {
-  padding: 17px 5%;
-  border-bottom: 1px solid var(--line);
+nav {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  font-family: "Space Mono", monospace;
+  padding: 22px 5%;
+  border-bottom: 1px solid var(--line);
   font-size: 11px;
-  letter-spacing: 1px;
+  letter-spacing: 3px;
 }
 
 .brand {
-  color: var(--green);
-  font-weight: 700;
+  font-weight: 900;
 }
 
-.top-right {
-  display: flex;
-  gap: 20px;
-  align-items: center;
+.brand span {
+  color: var(--lime);
+}
+
+.nav-right {
   color: var(--muted);
 }
 
-.status-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: var(--green);
-  border-radius: 50%;
-  margin-right: 7px;
-  box-shadow: 0 0 10px var(--green);
-}
-
 .hero {
-  padding: 90px 8% 75px;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  padding: 7vw 5%;
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  gap: 30px;
+  align-items: end;
 }
 
-.hero::after {
-  content: "EARTH / 001";
-  position: absolute;
-  right: 7%;
-  bottom: 25px;
-  color: #34392c;
-  font: 11px "Space Mono", monospace;
-  letter-spacing: 3px;
-}
-
-.eyebrow {
-  color: var(--green);
-  font: 11px "Space Mono", monospace;
-  letter-spacing: 3px;
-  margin-bottom: 25px;
+.kicker {
+  color: var(--lime);
+  font-size: 11px;
+  letter-spacing: 4px;
 }
 
 h1 {
   font-size: clamp(55px, 10vw, 145px);
-  line-height: .87;
+  line-height: .85;
   letter-spacing: -8px;
-  margin: 0;
-  max-width: 1000px;
-  font-weight: 700;
+  margin: 25px 0;
 }
 
-h1 span { color: var(--green); }
+h1 em {
+  color: var(--lime);
+  font-style: normal;
+}
 
-.hero-description {
-  color: #a5a99b;
-  font-size: 16px;
+.intro {
+  color: #b8c0c3;
   line-height: 1.7;
   max-width: 490px;
-  margin-top: 35px;
+  font-size: 15px;
 }
 
-.credit {
-  margin-top: 38px;
+.hero-note {
+  border-left: 2px solid var(--orange);
+  padding: 15px 20px;
   color: var(--muted);
-  font: 10px "Space Mono", monospace;
-  line-height: 2;
-  letter-spacing: 1px;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-main {
-  max-width: 1450px;
-  margin: auto;
-  padding: 55px 5%;
+.hero-note strong {
+  display: block;
+  color: var(--orange);
+  font-size: 38px;
 }
 
-.section-heading {
+.section-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 22px;
+  padding: 0 5% 20px;
 }
 
-.section-heading h2 {
-  font-size: 20px;
-  margin: 0;
-  letter-spacing: -.5px;
+.section-head h2 {
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
-.section-number {
-  color: var(--green);
-  font: 11px "Space Mono", monospace;
-  margin-right: 12px;
-}
-
-.small-label {
-  font: 10px "Space Mono", monospace;
+.section-head p {
   color: var(--muted);
-  letter-spacing: 1px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--line);
-  margin-bottom: 65px;
-}
-
-.stat {
-  padding: 25px;
-  border-right: 1px solid var(--line);
-}
-
-.stat:last-child { border-right: 0; }
-
-.stat-number {
-  color: var(--green);
-  font-size: clamp(35px, 5vw, 55px);
-  font-weight: 600;
-  letter-spacing: -3px;
-}
-
-.stat-label {
-  margin-top: 8px;
-  color: var(--muted);
-  font: 10px "Space Mono", monospace;
-  letter-spacing: 1px;
-}
-
-.map-section { margin-bottom: 70px; }
-
-.map-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 15px;
+  font-size: 10px;
 }
 
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
+  padding: 0 5% 20px;
 }
 
-.filter-btn, .refresh-btn {
-  border: 1px solid var(--line);
-  color: #b5b9ad;
+.filter {
   background: transparent;
-  padding: 9px 13px;
+  color: white;
+  border: 1px solid var(--line);
+  padding: 12px 16px;
   cursor: pointer;
-  font: 10px "Space Mono", monospace;
-  transition: .2s;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-.filter-btn:hover, .filter-btn.active {
-  background: var(--green);
-  color: #10120c;
-  border-color: var(--green);
+.filter:hover,
+.filter.active {
+  background: var(--lime);
+  color: #10151b;
+  border-color: var(--lime);
 }
 
-.refresh-btn {
-  color: var(--green);
-  border-color: var(--green);
+.dashboard {
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 1.5fr .7fr;
+  gap: 15px;
 }
 
-.refresh-btn:hover {
-  background: var(--green);
-  color: #10120c;
+.map-wrap {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
 }
 
 #map {
-  height: 510px;
   width: 100%;
-  border: 1px solid var(--line);
-  background: #111713;
+  height: 520px;
+  background: #1b2932;
 }
 
-.map-note {
-  color: var(--muted);
-  font: 10px "Space Mono", monospace;
-  margin-top: 12px;
-  line-height: 1.8;
+.map-label {
+  position: absolute;
+  z-index: 500;
+  top: 15px;
+  left: 15px;
+  background: rgba(16,21,27,.9);
+  padding: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  pointer-events: none;
 }
 
-.chart-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 70px;
-}
-
-.chart-panel {
-  min-width: 0;
+.side {
   background: var(--panel);
   border: 1px solid var(--line);
-  padding: 22px;
+  padding: 20px;
+  min-height: 520px;
 }
 
-.chart-panel h3 {
-  font-size: 14px;
-  margin: 0 0 5px;
-}
-
-.chart-subtitle {
-  color: var(--muted);
-  font: 9px "Space Mono", monospace;
-  margin-bottom: 20px;
-}
-
-.chart {
-  width: 100%;
-  min-height: 245px;
-}
-
-.chart svg {
-  width: 100%;
-  overflow: visible;
-}
-
-.axis text {
-  fill: #858a7d;
-  font: 9px "Space Mono", monospace;
-}
-
-.axis path, .axis line {
-  stroke: #34392e;
-}
-
-.grid-line {
-  stroke: #292d24;
-  stroke-dasharray: 3 5;
-}
-
-.events-section { margin-bottom: 65px; }
-
-.events-list {
-  border-top: 1px solid var(--line);
-}
-
-.event-card {
-  display: grid;
-  grid-template-columns: 55px 1fr auto;
-  align-items: center;
-  gap: 18px;
-  padding: 19px 5px;
+.side-top {
+  display: flex;
+  justify-content: space-between;
   border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
 }
 
-.event-index {
-  color: var(--green);
-  font: 11px "Space Mono", monospace;
+.side-top h3 {
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
-.event-name {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 7px;
+.count {
+  color: var(--lime);
+  font-size: 11px;
 }
 
-.event-meta {
+#detail {
+  padding-top: 18px;
+}
+
+.detail-placeholder {
   color: var(--muted);
-  font: 9px "Space Mono", monospace;
   line-height: 1.8;
+  font-size: 13px;
 }
 
-.event-tag {
-  color: var(--orange);
-  border: 1px solid #653b2e;
-  padding: 7px 9px;
-  font: 9px "Space Mono", monospace;
-  text-align: center;
+.detail-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  margin-bottom: 15px;
 }
 
-.event-link {
-  color: var(--green);
+.detail-category {
+  color: var(--lime);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#detail h4 {
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+#detail p {
+  color: #b6c0c5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.source-link {
+  display: inline-block;
+  color: var(--lime);
+  margin-top: 12px;
+  font-size: 10px;
   text-decoration: none;
 }
 
-.event-link:hover { text-decoration: underline; }
-
-.empty {
-  color: var(--muted);
-  padding: 30px 0;
-  font: 11px "Space Mono", monospace;
+.cards-section {
+  padding: 70px 5%;
 }
 
-.note-panel {
-  border: 1px solid var(--line);
-  padding: 25px;
-  margin-bottom: 65px;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 25px;
-}
-
-.note-panel h3 {
-  margin: 0;
-  font-size: 20px;
-}
-
-.note-panel p {
-  color: #a5a99b;
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 0;
-}
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 5%;
+.cards-head {
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  color: var(--muted);
-  font: 9px "Space Mono", monospace;
-  letter-spacing: 1px;
-  line-height: 1.8;
+  align-items: end;
+  margin-bottom: 25px;
 }
 
-footer strong { color: var(--green); }
+.cards-head h2 {
+  font-size: 45px;
+  letter-spacing: -3px;
+}
+
+.cards-head span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.event-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--lime);
+}
+
+.card-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #27343d;
+  display: block;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+.card-cat {
+  color: var(--lime);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.card-body h3 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.card-date {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.status {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.status b {
+  color: var(--orange);
+}
 
 .loading {
-  color: var(--green);
-  font: 11px "Space Mono", monospace;
-  padding: 25px 0;
+  color: var(--muted);
+  padding: 20px;
 }
 
-.error { color: var(--orange); }
+.error {
+  color: #ff9b83;
+  padding: 20px;
+}
+
+.leaflet-container {
+  font: 12px Arial, sans-serif;
+}
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #151912;
-  color: var(--white);
+  background: var(--panel);
+  color: white;
 }
 
-.leaflet-popup-content {
-  font-family: "Space Grotesk", sans-serif;
-  line-height: 1.6;
+.leaflet-popup-content a {
+  color: var(--lime);
 }
 
-.leaflet-container a { color: var(--green); }
+.custom-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 3px solid #10151b;
+  box-shadow: 0 0 0 4px rgba(214,255,63,.25);
+}
 
-@media (max-width: 700px) {
-  .topbar { font-size: 9px; }
-  .top-right { gap: 8px; }
-  .hero { padding: 75px 6% 65px; }
-  h1 { letter-spacing: -4px; }
-  main { padding: 40px 5%; }
-  .stats { grid-template-columns: 1fr; }
-  .stat {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+footer {
+  padding: 25px 5%;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+@media(max-width:850px) {
+  .hero,
+  .dashboard {
+    grid-template-columns: 1fr;
   }
-  .stat:last-child { border-bottom: 0; }
-  .chart-grid { grid-template-columns: 1fr; }
-  #map { height: 390px; }
-  .event-card { grid-template-columns: 30px 1fr; }
-  .event-tag { grid-column: 2; justify-self: start; }
-  .note-panel { grid-template-columns: 1fr; }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:560px) {
+  .nav-right {
+    display: none;
+  }
+
+  h1 {
+    font-size: 17vw;
+    letter-spacing: -4px;
+  }
+
+  #map {
+    height: 390px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <div class="brand">● THE WORLD IS ALIVE</div>
-  <div class="top-right">
-    <span>DESN 270 / FINAL PROJECT</span>
-    <span><i class="status-dot"></i>ACTIVE DATA</span>
+<div class="topline"></div>
+
+<nav>
+  <div class="brand">THE WORLD <span>IS</span> ALIVE</div>
+  <div class="nav-right">NASA NATURAL EVENTS ATLAS</div>
+</nav>
+
+<header class="hero">
+
+  <div>
+    <div class="kicker">01 / PLANETARY PULSE</div>
+
+    <h1>
+      THE WORLD<br>
+      IS <em>ALIVE.</em>
+    </h1>
+
+    <p class="intro">
+      Explore the forces shaping our planet.
+      Discover active natural events, follow their locations,
+      and experience the stories behind a changing Earth.
+    </p>
   </div>
+
+  <div class="hero-note">
+    <strong id="live-count">—</strong>
+    ACTIVE EVENTS TRACKED<br>
+    LIVE DATA FROM NASA EONET
+  </div>
+
 </header>
 
-<section class="hero">
-  <div class="eyebrow">AN EXPERIMENTAL EARTH OBSERVATION PROJECT</div>
-  <h1>THE WORLD<br>IS <span>ALIVE.</span></h1>
+<section>
 
-  <p class="hero-description">
-    Our planet is constantly changing. Explore natural events happening
-    around the world through data, geography, and visual patterns.
-  </p>
+  <div class="section-head">
+    <h2>02 / EVENTS AROUND THE PLANET</h2>
+    <p id="updated">CONNECTING TO NASA DATA...</p>
+  </div>
 
-  <div class="credit">
-    DESIGNED BY XINTONG LIN<br>
-    DESN 270 — DATA VISUALIZATION<br>
-    FALL 2026
+  <div class="filters">
+    <button class="filter active" data-filter="all">ALL EVENTS</button>
+    <button class="filter" data-filter="seaLakeIce">SEA AND LAKE ICE</button>
+    <button class="filter" data-filter="severeStorms">SEVERE STORMS</button>
+    <button class="filter" data-filter="wildfires">WILDFIRES</button>
+  </div>
+
+  <div class="dashboard">
+
+    <div class="map-wrap">
+      <div class="map-label">GLOBAL EVENT MAP / SELECT A MARKER</div>
+      <div id="map"></div>
+    </div>
+
+    <aside class="side">
+
+      <div class="side-top">
+        <h3>EVENT INTELLIGENCE</h3>
+        <span class="count" id="side-count">LIVE FEED</span>
+      </div>
+
+      <div id="detail">
+        <div class="detail-placeholder">
+          Select a marker on the map or an event card
+          to explore a natural event.
+        </div>
+      </div>
+
+    </aside>
+
   </div>
 </section>
 
-<main>
+<section class="cards-section">
 
-  <section>
-    <div class="section-heading">
-      <h2><span class="section-number">01 /</span>EARTH AT A GLANCE</h2>
-      <span class="small-label">NASA EONET DATA</span>
-    </div>
+  <div class="cards-head">
+    <h2>Field notes<span style="color:var(--lime)">.</span></h2>
+    <span>03 / RECENT ACTIVE EVENTS</span>
+  </div>
 
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-number" id="totalEvents">—</div>
-        <div class="stat-label">ACTIVE EVENTS</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number" id="totalCategories">—</div>
-        <div class="stat-label">EVENT CATEGORIES</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">NASA</div>
-        <div class="stat-label">DATA SOURCE</div>
-      </div>
-    </div>
-  </section>
+  <div id="cards" class="cards">
+    <div class="loading">Loading NASA events...</div>
+  </div>
 
-  <section class="map-section">
-    <div class="section-heading">
-      <h2><span class="section-number">02 /</span>EVENTS AROUND THE PLANET</h2>
-      <span class="small-label">GLOBAL MAP</span>
-    </div>
-
-    <div class="map-toolbar">
-      <div class="filters" id="filters">
-        <button class="filter-btn active" data-category="all">ALL EVENTS</button>
-      </div>
-
-      <button class="refresh-btn" id="refreshBtn">↻ REFRESH DATA</button>
-    </div>
-
-    <div id="map"></div>
-
-    <div class="map-note">
-      CLICK A MAP FEATURE TO EXPLORE AN EVENT.
-      <span id="updatedAt"></span>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-heading">
-      <h2><span class="section-number">03 /</span>DATA IN MOTION</h2>
-      <span class="small-label">INTERACTIVE VISUALIZATIONS</span>
-    </div>
-
-    <div class="chart-grid">
-      <div class="chart-panel">
-        <h3>EVENT CATEGORIES</h3>
-        <div class="chart-subtitle">NUMBER OF EVENTS BY CATEGORY</div>
-        <div class="chart" id="categoryChart"></div>
-      </div>
-
-      <div class="chart-panel">
-        <h3>WHEN EVENTS BEGAN</h3>
-        <div class="chart-subtitle">EVENT STARTS BY MONTH</div>
-        <div class="chart" id="timelineChart"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="events-section">
-    <div class="section-heading">
-      <h2><span class="section-number">04 /</span>RECENT DISCOVERIES</h2>
-      <span class="small-label">LATEST EVENT RECORDS</span>
-    </div>
-
-    <div id="eventsList" class="events-list">
-      <div class="loading">CONNECTING TO NASA EONET...</div>
-    </div>
-  </section>
-
-  <section class="note-panel">
-    <h3>WHY IT MATTERS<span style="color:var(--green)">.</span></h3>
-    <p>
-      Natural events are part of our planet's changing environment.
-      By bringing scientific data into an interactive visual experience,
-      this project makes global environmental activity easier to explore
-      and understand. Each point on the map represents an event reported
-      by NASA's Earth Observatory Natural Event Tracker.
-    </p>
-  </section>
-
-</main>
+</section>
 
 <footer>
-  <div>
-    <strong>THE WORLD IS ALIVE © 2026</strong><br>
-    DESIGNED BY XINTONG LIN
-  </div>
-  <div>
-    DESN 270 — DATA VISUALIZATION<br>
-    FALL 2026 / DATA SOURCE: NASA EONET
-  </div>
+  <div>THE WORLD IS ALIVE</div>
+  <div>DATA: NASA EONET</div>
+  <div>MAP: OPENSTREETMAP</div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://d3js.org/d3.v7.min.js"></script>
 
 <script>
-const API_URL =
-  "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=500";
+const API =
+"https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=100&days=90";
 
-const COLORS = [
-  "#c8ff43",
-  "#ff653d",
-  "#62d8ff",
-  "#d58cff",
-  "#ffd166",
-  "#ff8db3",
-  "#8bdfb2"
-];
+const FALLBACK_IMAGE =
+"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80";
+
+const categoryNames = {
+  seaLakeIce: "Sea & Lake Ice",
+  severeStorms: "Severe Storms",
+  wildfires: "Wildfires",
+  volcanoes: "Volcanoes",
+  floods: "Floods",
+  earthquakes: "Earthquakes",
+  dustHaze: "Dust & Haze",
+  landslides: "Landslides",
+  snow: "Snow"
+};
+
+const fallbackImages = {
+  seaLakeIce:
+  "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80",
+
+  severeStorms:
+  "https://images.unsplash.com/photo-1500673922987-e212871fec22?auto=format&fit=crop&w=900&q=80",
+
+  wildfires:
+  "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80",
+
+  volcanoes:
+  "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80",
+
+  floods:
+  "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=900&q=80"
+};
+
+const map = L.map("map", {
+  scrollWheelZoom: false,
+  worldCopyJump: true
+}).setView([18, 5], 2);
+
+// OpenStreetMap: no CARTO API key required.
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom: 18,
+    attribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }
+).addTo(map);
 
 let allEvents = [];
-let activeCategory = "all";
-let map;
-let eventLayer;
-let categoryColors = {};
+let visibleEvents = [];
+let markers = [];
+const imageCache = {};
 
-const $ = (id) => document.getElementById(id);
+function latestGeometry(event) {
+  const geometry = event.geometry || [];
+  return geometry.length
+    ? geometry[geometry.length - 1]
+    : null;
+}
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
+function getCoordinates(geometry) {
+  if (!geometry || !geometry.coordinates) return null;
+
+  const c = geometry.coordinates;
+
+  if (geometry.type === "Point") {
+    return [c[1], c[0]];
+  }
+
+  if (geometry.type === "Polygon" && c[0]) {
+    const ring = c[0];
+    let lat = 0;
+    let lon = 0;
+
+    ring.forEach(point => {
+      lon += point[0];
+      lat += point[1];
+    });
+
+    return [lat / ring.length, lon / ring.length];
+  }
+
+  return null;
+}
+
+function getCategory(event) {
+  return event.categories?.[0]?.id || "other";
+}
+
+function getCategoryName(event) {
+  return event.categories?.[0]?.title ||
+    categoryNames[getCategory(event)] ||
+    "Natural Event";
+}
+
+function getDate(event) {
+  const geometry = latestGeometry(event);
+
+  return geometry?.date
+    ? new Date(geometry.date).toLocaleDateString()
+    : "Date unavailable";
+}
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
+    "'": "&#39;"
+  }[char]));
 }
 
-function getCategories(event) {
-  return (event.categories || []).map(category =>
-    typeof category === "string" ? category : category.title
-  ).filter(Boolean);
-}
-
-function getStartDate(event) {
-  const dates = (event.geometry || [])
-    .map(item => item.date)
-    .filter(Boolean)
-    .map(date => new Date(date))
-    .filter(date => !Number.isNaN(date.getTime()));
-
-  if (!dates.length) return null;
-
-  return new Date(Math.min(...dates.map(date => date.getTime())));
-}
-
-function getLatestGeometry(event) {
-  const geometries = (event.geometry || [])
-    .filter(item => item && item.type && item.coordinates);
-
-  if (!geometries.length) return null;
-
-  geometries.sort((a, b) =>
-    new Date(b.date || 0) - new Date(a.date || 0)
-  );
-
-  return geometries[0];
-}
-
-function formatDate(dateString) {
-  if (!dateString) return "DATE UNAVAILABLE";
-
-  const date = new Date(dateString);
-
-  if (Number.isNaN(date.getTime())) return "DATE UNAVAILABLE";
-
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  }).toUpperCase();
-}
-
-function colorForCategory(category) {
-  if (!categoryColors[category]) {
-    const index = Object.keys(categoryColors).length % COLORS.length;
-    categoryColors[category] = COLORS[index];
-  }
-
-  return categoryColors[category];
-}
-
-function initializeMap() {
-  map = L.map("map", {
-    worldCopyJump: true
-  }).setView([20, 0], 2);
-
-  L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      maxZoom: 18
-    }
-  ).addTo(map);
-
-  eventLayer = L.layerGroup().addTo(map);
-}
-
-function makePopup(event) {
-  const category = getCategories(event)[0] || "Natural Event";
-  const geometry = getLatestGeometry(event);
-  const date = geometry ? formatDate(geometry.date) : "DATE UNAVAILABLE";
-
-  return `
-    <div style="min-width:190px">
-      <strong style="font-size:14px">${escapeHTML(event.title)}</strong>
-      <div style="color:#c8ff43;margin-top:8px;font-size:11px">
-        ${escapeHTML(category)}
-      </div>
-      <div style="font-size:10px;margin-top:5px">
-        LATEST REPORT: ${escapeHTML(date)}
-      </div>
-      <div style="margin-top:10px">
-        <a href="${escapeHTML(event.link || "https://eonet.gsfc.nasa.gov/")}"
-           target="_blank" rel="noopener noreferrer">
-          VIEW NASA RECORD ↗
-        </a>
-      </div>
-    </div>
-  `;
-}
-
-function drawMap(events) {
-  eventLayer.clearLayers();
-
-  const visibleEvents = events.filter(event => {
-    return activeCategory === "all" ||
-      getCategories(event).includes(activeCategory);
-  });
-
-  const bounds = [];
-
-  visibleEvents.forEach(event => {
-    const geometry = getLatestGeometry(event);
-    if (!geometry) return;
-
-    const category = getCategories(event)[0] || "Other";
-    const color = colorForCategory(category);
-
-    try {
-      const feature = {
-        type: "Feature",
-        properties: {},
-        geometry: {
-          type: geometry.type,
-          coordinates: geometry.coordinates
-        }
-      };
-
-      const layer = L.geoJSON(feature, {
-        pointToLayer: (feature, latlng) => {
-          return L.circleMarker(latlng, {
-            radius: 6,
-            color: color,
-            weight: 1.5,
-            fillColor: color,
-            fillOpacity: .85
-          });
-        },
-        style: {
-          color: color,
-          weight: 2,
-          fillColor: color,
-          fillOpacity: .2
-        }
-      });
-
-      layer.bindPopup(makePopup(event));
-      layer.addTo(eventLayer);
-
-      if (layer.getBounds && layer.getBounds().isValid()) {
-        bounds.push(layer.getBounds());
-      }
-    } catch (error) {
-      console.warn("Could not display map geometry:", event.title, error);
-    }
-  });
-
-  if (bounds.length && activeCategory !== "all") {
-    const combined = bounds.reduce((result, current) =>
-      result.extend(current)
-    );
-
-    map.fitBounds(combined, { padding: [30, 30], maxZoom: 5 });
-  }
-}
-
-function buildFilters(events) {
-  const categories = [...new Set(
-    events.flatMap(getCategories)
-  )].sort();
-
-  const container = $("filters");
-  container.innerHTML = "";
-
-  const allButton = document.createElement("button");
-  allButton.className = "filter-btn active";
-  allButton.dataset.category = "all";
-  allButton.textContent = "ALL EVENTS";
-  container.appendChild(allButton);
-
-  categories.forEach(category => {
-    const button = document.createElement("button");
-    button.className = "filter-btn";
-    button.dataset.category = category;
-    button.textContent = category.toUpperCase();
-
-    container.appendChild(button);
-  });
-
-  container.querySelectorAll("button").forEach(button => {
-    button.addEventListener("click", () => {
-      activeCategory = button.dataset.category;
-
-      container.querySelectorAll("button").forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
-
-      drawMap(allEvents);
-    });
+function markerIcon() {
+  return L.divIcon({
+    className: "",
+    html: '<div class="custom-dot"></div>',
+    iconSize: [18, 18],
+    iconAnchor: [9, 9]
   });
 }
 
-function drawCategoryChart(events) {
-  const counts = new Map();
-
-  events.forEach(event => {
-    getCategories(event).forEach(category => {
-      counts.set(category, (counts.get(category) || 0) + 1);
-    });
-  });
-
-  const data = [...counts.entries()]
-    .map(([category, count]) => ({ category, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 9);
-
-  const container = $("categoryChart");
-  container.innerHTML = "";
-
-  if (!data.length) {
-    container.textContent = "NO CATEGORY DATA AVAILABLE";
-    return;
+// Search NASA's image library for a relevant image.
+// Use a category image if no matching NASA image is found.
+async function getEventImage(event) {
+  if (imageCache[event.id]) {
+    return imageCache[event.id];
   }
 
-  const width = Math.max(container.clientWidth, 260);
-  const height = 245;
-  const margin = { top: 5, right: 25, bottom: 35, left: 105 };
-
-  const svg = d3.select(container)
-    .append("svg")
-    .attr("viewBox", `0 0 ${width} ${height}`);
-
-  const x = d3.scaleLinear()
-    .domain([0, d3.max(data, d => d.count) || 1])
-    .nice()
-    .range([margin.left, width - margin.right]);
-
-  const y = d3.scaleBand()
-    .domain(data.map(d => d.category))
-    .range([margin.top, height - margin.bottom])
-    .padding(.28);
-
-  svg.selectAll(".bar")
-    .data(data)
-    .join("rect")
-    .attr("x", margin.left)
-    .attr("y", d => y(d.category))
-    .attr("width", 0)
-    .attr("height", y.bandwidth())
-    .attr("fill", (d, i) => COLORS[i % COLORS.length])
-    .transition()
-    .duration(700)
-    .attr("width", d => x(d.count) - margin.left);
-
-  svg.selectAll(".bar-label")
-    .data(data)
-    .join("text")
-    .attr("x", d => x(d.count) + 7)
-    .attr("y", d => y(d.category) + y.bandwidth() / 2 + 3)
-    .attr("fill", "#f2f2e9")
-    .attr("font-size", 10)
-    .attr("font-family", "Space Mono")
-    .text(d => d.count);
-
-  svg.append("g")
-    .attr("class", "axis")
-    .attr("transform", `translate(0,${height - margin.bottom})`)
-    .call(d3.axisBottom(x).ticks(4).tickFormat(d3.format("d")));
-
-  svg.append("g")
-    .attr("class", "axis")
-    .attr("transform", `translate(${margin.left},0)`)
-    .call(d3.axisLeft(y).tickSize(0))
-    .call(g => g.select(".domain").remove());
-}
-
-function drawTimelineChart(events) {
-  const container = $("timelineChart");
-  container.innerHTML = "";
-
-  const validDates = events
-    .map(event => getStartDate(event))
-    .filter(Boolean);
-
-  if (!validDates.length) {
-    container.textContent = "NO DATE DATA AVAILABLE";
-    return;
-  }
-
-  const counts = d3.rollups(
-    validDates,
-    values => values.length,
-    date => d3.timeMonth.floor(date).getTime()
-  ).map(([date, count]) => ({
-    date: new Date(Number(date)),
-    count
-  })).sort((a, b) => a.date - b.date);
-
-  const width = Math.max(container.clientWidth, 260);
-  const height = 245;
-  const margin = { top: 15, right: 15, bottom: 45, left: 35 };
-
-  const svg = d3.select(container)
-    .append("svg")
-    .attr("viewBox", `0 0 ${width} ${height}`);
-
-  const x = d3.scaleTime()
-    .domain(d3.extent(counts, d => d.date))
-    .range([margin.left, width - margin.right]);
-
-  const y = d3.scaleLinear()
-    .domain([0, (d3.max(counts, d => d.count) || 1) * 1.15])
-    .nice()
-    .range([height - margin.bottom, margin.top]);
-
-  svg.append("g")
-    .attr("class", "axis")
-    .attr("transform", `translate(0,${height - margin.bottom})`)
-    .call(d3.axisBottom(x).ticks(Math.min(counts.length, 5)).tickFormat(d3.timeFormat("%b %y")));
-
-  svg.append("g")
-    .attr("class", "axis")
-    .attr("transform", `translate(${margin.left},0)`)
-    .call(d3.axisLeft(y).ticks(4).tickFormat(d3.format("d")));
-
-  svg.append("g")
-    .selectAll("line")
-    .data(y.ticks(4))
-    .join("line")
-    .attr("class", "grid-line")
-    .attr("x1", margin.left)
-    .attr("x2", width - margin.right)
-    .attr("y1", d => y(d))
-    .attr("y2", d => y(d));
-
-  const area = d3.area()
-    .x(d => x(d.date))
-    .y0(height - margin.bottom)
-    .y1(d => y(d.count))
-    .curve(d3.curveMonotoneX);
-
-  const line = d3.line()
-    .x(d => x(d.date))
-    .y(d => y(d.count))
-    .curve(d3.curveMonotoneX);
-
-  svg.append("path")
-    .datum(counts)
-    .attr("d", area)
-    .attr("fill", "#c8ff43")
-    .attr("opacity", .10);
-
-  svg.append("path")
-    .datum(counts)
-    .attr("d", line)
-    .attr("fill", "none")
-    .attr("stroke", "#c8ff43")
-    .attr("stroke-width", 2.5);
-
-  svg.selectAll(".timeline-dot")
-    .data(counts)
-    .join("circle")
-    .attr("cx", d => x(d.date))
-    .attr("cy", d => y(d.count))
-    .attr("r", 4)
-    .attr("fill", "#ff653d")
-    .append("title")
-    .text(d => `${d3.timeFormat("%B %Y")(d.date)}: ${d.count} event starts`);
-}
-
-function renderEvents(events) {
-  const container = $("eventsList");
-
-  const sorted = [...events].sort((a, b) => {
-    const dateA = getLatestGeometry(a);
-    const dateB = getLatestGeometry(b);
-
-    return new Date(dateB?.date || 0) -
-      new Date(dateA?.date || 0);
-  }).slice(0, 12);
-
-  if (!sorted.length) {
-    container.innerHTML =
-      '<div class="empty">NO EVENTS FOUND.</div>';
-    return;
-  }
-
-  container.innerHTML = sorted.map((event, index) => {
-    const category = getCategories(event)[0] || "Natural Event";
-    const geometry = getLatestGeometry(event);
-    const date = geometry ? formatDate(geometry.date) : "DATE UNAVAILABLE";
-    const url = event.link || "https://eonet.gsfc.nasa.gov/";
-
-    return `
-      <article class="event-card">
-        <div class="event-index">${String(index + 1).padStart(2, "0")}</div>
-        <div>
-          <div class="event-name">
-            <a class="event-link"
-               href="${escapeHTML(url)}"
-               target="_blank"
-               rel="noopener noreferrer">
-              ${escapeHTML(event.title)}
-            </a>
-          </div>
-          <div class="event-meta">
-            ${escapeHTML(category)} / LATEST REPORT: ${escapeHTML(date)}
-          </div>
-        </div>
-        <div class="event-tag">${escapeHTML(category.toUpperCase())}</div>
-      </article>
-    `;
-  }).join("");
-}
-
-function updateStats(events) {
-  const categories = new Set(events.flatMap(getCategories));
-
-  $("totalEvents").textContent = events.length.toLocaleString();
-  $("totalCategories").textContent = categories.size;
-}
-
-async function loadData() {
-  const button = $("refreshBtn");
-
-  button.disabled = true;
-  button.textContent = "LOADING...";
-
-  $("eventsList").innerHTML =
-    '<div class="loading">FETCHING NASA EVENT DATA...</div>';
+  const query =
+    getCategoryName(event) + " " + event.title;
 
   try {
-    const response = await fetch(API_URL);
+    const response = await fetch(
+      "https://images-api.nasa.gov/search?q=" +
+      encodeURIComponent(query) +
+      "&media_type=image&page_size=5"
+    );
+
+    if (response.ok) {
+      const data = await response.json();
+      const items = data.collection?.items || [];
+
+      for (const item of items) {
+        const image = item.links?.find(
+          link => link.render === "image"
+        )?.href;
+
+        if (image) {
+          imageCache[event.id] = image;
+          return image;
+        }
+      }
+    }
+  } catch (error) {
+    console.log("NASA image search unavailable.");
+  }
+
+  const fallback =
+    fallbackImages[getCategory(event)] || FALLBACK_IMAGE;
+
+  imageCache[event.id] = fallback;
+  return fallback;
+}
+
+async function showDetail(event) {
+  const detail = document.getElementById("detail");
+  const geometry = latestGeometry(event);
+
+  detail.innerHTML = '<div class="loading">Loading event image...</div>';
+
+  const image = await getEventImage(event);
+
+  detail.innerHTML = `
+    <img class="detail-img"
+         src="${escapeHTML(image)}"
+         alt="${escapeHTML(getCategoryName(event))}">
+
+    <div class="detail-category">
+      ${escapeHTML(getCategoryName(event))}
+    </div>
+
+    <h4>${escapeHTML(event.title)}</h4>
+
+    <div class="meta">
+      ${getDate(event)}
+    </div>
+
+    <p>
+      ${escapeHTML(
+        event.description ||
+        "NASA is tracking this active natural event."
+      )}
+    </p>
+
+    <a class="source-link"
+       href="${escapeHTML(event.link || "https://eonet.gsfc.nasa.gov/")}"
+       target="_blank"
+       rel="noopener">
+       EXPLORE NASA EVENT ↗
+    </a>
+  `;
+
+  document.getElementById("side-count").textContent =
+    "SELECTED EVENT";
+}
+
+function clearMarkers() {
+  markers.forEach(marker => map.removeLayer(marker));
+  markers = [];
+}
+
+function renderMap() {
+  clearMarkers();
+
+  visibleEvents.forEach(event => {
+    const position = getCoordinates(
+      latestGeometry(event)
+    );
+
+    if (!position) return;
+
+    const marker = L.marker(position, {
+      icon: markerIcon()
+    }).addTo(map);
+
+    marker.bindPopup(`
+      <b>${escapeHTML(event.title)}</b><br>
+      ${escapeHTML(getCategoryName(event))}
+    `);
+
+    marker.on("click", () => showDetail(event));
+
+    markers.push(marker);
+  });
+
+  document.getElementById("live-count").textContent =
+    visibleEvents.length.toString().padStart(2, "0");
+
+  document.getElementById("side-count").textContent =
+    markers.length + " MAP POINTS";
+}
+
+async function renderCards() {
+  const host = document.getElementById("cards");
+  host.innerHTML = "";
+
+  const events = visibleEvents.slice(0, 9);
+
+  if (!events.length) {
+    host.innerHTML =
+      '<div class="loading">No events found in this category.</div>';
+    return;
+  }
+
+  const cards = events.map(event => {
+    const card = document.createElement("article");
+
+    card.className = "event-card";
+
+    card.innerHTML = `
+      <div class="card-img loading">LOADING IMAGE...</div>
+
+      <div class="card-body">
+        <div class="card-cat">
+          ${escapeHTML(getCategoryName(event))}
+        </div>
+
+        <h3>${escapeHTML(event.title)}</h3>
+
+        <div class="card-date">${getDate(event)}</div>
+
+        <div class="status">
+          <span>NASA EVENT TRACKER</span>
+          <b>ACTIVE ↗</b>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener("click", () => {
+      const position = getCoordinates(
+        latestGeometry(event)
+      );
+
+      showDetail(event);
+
+      if (position) {
+        map.setView(position, 5);
+      }
+
+      document.querySelector(".dashboard")
+        .scrollIntoView({ behavior: "smooth" });
+    });
+
+    host.appendChild(card);
+
+    return { card, event };
+  });
+
+  await Promise.all(cards.map(async ({card, event}) => {
+    const image = await getEventImage(event);
+    const imageBox = card.querySelector(".card-img");
+
+    imageBox.outerHTML = `
+      <img class="card-img"
+           src="${escapeHTML(image)}"
+           alt="${escapeHTML(getCategoryName(event))}"
+           loading="lazy"
+           onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
+    `;
+  }));
+}
+
+function applyFilter(filter) {
+  document.querySelectorAll(".filter").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.filter === filter
+    );
+  });
+
+  visibleEvents = filter === "all"
+    ? allEvents
+    : allEvents.filter(event =>
+        (event.categories || []).some(
+          category => category.id === filter
+        )
+      );
+
+  renderMap();
+  renderCards();
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    applyFilter(button.dataset.filter);
+  });
+});
+
+async function init() {
+  try {
+    const response = await fetch(API);
 
     if (!response.ok) {
-      throw new Error(`NASA API returned ${response.status}`);
+      throw new Error("NASA API connection failed");
     }
 
     const data = await response.json();
 
-    allEvents = data.events || [];
-    activeCategory = "all";
+    allEvents = (data.events || []).filter(event =>
+      latestGeometry(event)
+    );
 
-    updateStats(allEvents);
-    buildFilters(allEvents);
-    drawMap(allEvents);
-    drawCategoryChart(allEvents);
-    drawTimelineChart(allEvents);
-    renderEvents(allEvents);
+    document.getElementById("updated").textContent =
+      "LAST FETCHED · " + new Date().toLocaleString();
 
-    $("updatedAt").textContent =
-      " / LAST FETCHED: " +
-      new Date().toLocaleString("en-US");
+    applyFilter("all");
 
   } catch (error) {
-    console.error(error);
+    document.getElementById("updated").textContent =
+      "DATA CONNECTION UNAVAILABLE";
 
-    $("eventsList").innerHTML = `
-      <div class="empty error">
-        COULD NOT LOAD NASA DATA. PLEASE TRY AGAIN.
-        <br><br>${escapeHTML(error.message)}
-      </div>
-    `;
+    document.getElementById("cards").innerHTML =
+      '<div class="error">Unable to connect to NASA EONET. Please refresh and try again.</div>';
 
-  } finally {
-    button.disabled = false;
-    button.textContent = "↻ REFRESH DATA";
+    document.getElementById("live-count").textContent = "—";
   }
 }
 
-initializeMap();
-
-$("refreshBtn").addEventListener("click", loadData);
-
-loadData();
-
-window.addEventListener("resize", () => {
-  if (allEvents.length) {
-    drawCategoryChart(allEvents);
-    drawTimelineChart(allEvents);
-  }
-
-  if (map) map.invalidateSize();
-});
+init();
 </script>
 
 </body>
